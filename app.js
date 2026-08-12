@@ -1,5 +1,5 @@
-import { buildRepoSearchUrl, mapRepo } from "./github.js";
-import { repoBadges } from "./signals.js";
+import { buildRepoSearchUrl, buildIssueSearchUrl, mapRepo, mapIssue } from "./github.js";
+import { repoBadges, issueBadges } from "./signals.js";
 import { sortRepos } from "./rank.js";
 
 const $ = (s) => document.querySelector(s);
@@ -65,8 +65,69 @@ function renderRepos(repos) {
     repoBadges(repo, now).forEach((b) => badges.append(badge(b)));
     card.append(badges);
 
+    const expand = document.createElement("button");
+    expand.className = "expand-btn";
+    expand.type = "button";
+    expand.textContent = "Show good first issues";
+    const issuesEl = document.createElement("div");
+    issuesEl.className = "issues";
+    issuesEl.hidden = true;
+    card.append(expand, issuesEl);
+    attachDrillIn(expand, issuesEl, repo);
+
     resultsEl.append(card);
   }
+}
+
+function renderIssues(container, issues, totalCount) {
+  container.innerHTML = "";
+  const now = new Date().toISOString();
+  if (issues.length === 0) {
+    const p = document.createElement("p");
+    p.className = "repo-desc";
+    p.textContent = "No unclaimed good first issues right now.";
+    container.append(p);
+    return;
+  }
+  for (const issue of issues) {
+    const row = document.createElement("div");
+    row.className = "issue";
+    const a = document.createElement("a");
+    a.className = "issue-title";
+    a.href = issue.htmlUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = `#${issue.number} ${issue.title}`;
+    row.append(a);
+    const badges = document.createElement("div");
+    badges.className = "badges";
+    issueBadges(issue, now).forEach((b) => badges.append(badge(b)));
+    row.append(badges);
+    container.append(row);
+  }
+}
+
+function attachDrillIn(button, container, repo) {
+  let loaded = false;
+  button.addEventListener("click", async () => {
+    if (container.hidden === false) {
+      container.hidden = true;
+      button.textContent = "Show good first issues";
+      return;
+    }
+    container.hidden = false;
+    button.textContent = "Hide good first issues";
+    if (loaded) return;
+    container.textContent = "Loading issues…";
+    try {
+      const data = await githubGet(buildIssueSearchUrl(repo.fullName));
+      const issues = (data.items || []).map(mapIssue);
+      renderIssues(container, issues, data.total_count);
+      loaded = true;
+    } catch (err) {
+      container.textContent = err.message;
+    }
+  });
 }
 
 async function runSearch() {
