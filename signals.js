@@ -21,10 +21,11 @@ export function repoBadges(repo, now) {
   const badges = [{ kind: "stars", label: `★ ${formatStars(repo.stars)}` }];
   if (repo.language) badges.push({ kind: "lang", label: repo.language });
   const f = freshness(repo.pushedAt, now);
-  badges.push({
-    kind: "active",
-    label: f.days > STALE_DAYS ? `stale · ${f.label}` : `active ${f.label} ago`,
-  });
+  let activeLabel;
+  if (f.days > STALE_DAYS) activeLabel = `stale · ${f.label}`;
+  else if (f.days === 0) activeLabel = "active today";
+  else activeLabel = `active ${f.label} ago`;
+  badges.push({ kind: "active", label: activeLabel });
   return badges;
 }
 
@@ -32,8 +33,9 @@ export function issueBadges(issue, now) {
   const f = freshness(issue.createdAt, now);
   const c = issue.comments;
   const comments = c === 0 ? "no comments" : c === 1 ? "1 comment" : `${c} comments`;
+  const ageLabel = f.days === 0 ? "opened today" : `opened ${f.label} ago`;
   return [
-    { kind: "age", label: `opened ${f.label} ago` },
+    { kind: "age", label: ageLabel },
     { kind: "comments", label: comments },
     { kind: "unclaimed", label: "unclaimed" },
   ];

@@ -45,6 +45,22 @@ test("issueBadges surfaces age, comments, and unclaimed", () => {
   ]);
 });
 
+test("repoBadges drops the redundant 'ago' when active today", () => {
+  const repo = { stars: 10, language: null, pushedAt: NOW };
+  assert.deepEqual(repoBadges(repo, NOW).find((b) => b.kind === "active"), {
+    kind: "active",
+    label: "active today",
+  });
+});
+
+test("issueBadges drops the redundant 'ago' when opened today", () => {
+  const issue = { createdAt: NOW, comments: 0 };
+  assert.equal(
+    issueBadges(issue, NOW).find((b) => b.kind === "age").label,
+    "opened today"
+  );
+});
+
 test("issueBadges says '1 comment' and 'no comments' correctly", () => {
   assert.equal(
     issueBadges({ createdAt: NOW, comments: 1 }, NOW).find((b) => b.kind === "comments").label,
