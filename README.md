@@ -11,7 +11,7 @@ _(A screenshot of the search results will be added here.)_
 ## Features
 
 - **Transparent signals.** Every repo and issue shows plain, visible badges — activity, stars, age, unclaimed status. There is no hidden score deciding things for you; what you see is what the data says.
-- **Unclaimed-issue filter.** The issue drill-in only surfaces good first issues that don't already have an open pull request attached, so you're not competing for something someone already started.
+- **Unclaimed-issue filter.** The issue drill-in only surfaces good first issues that are open and unassigned — nobody has been formally assigned to them. Comment count is shown alongside as a soft signal of how much contention or discussion an issue already has.
 - **Prestige and activity signals.** Star count and recent push activity are shown side by side, because a repo that's popular but dormant is a very different bet from one that's small but alive.
 - **Lazy per-repo drill-in.** Issues are not fetched for every result up front. You expand a repo card, and only then does it ask GitHub for that repo's issues.
 - **No auth.** Nothing to sign in to, no token to generate, no OAuth screen.
@@ -51,4 +51,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-`.gitignore` only excludes `node_modules/` (unused, since there are no dependencies) and OS-generated files like `.DS_Store`. There's nothing else to keep out of version control — the whole app is source.
+`.gitignore` excludes `node_modules/` (unused, since there are no dependencies), editor folders like `.vscode/` and `.idea/`, and OS-generated files like `.DS_Store`. There's nothing else to keep out of version control — the whole app is source.

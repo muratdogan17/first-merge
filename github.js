@@ -8,7 +8,7 @@ export function buildRepoSearchUrl({
   minGoodFirstIssues = 1,
   perPage = 30,
 }) {
-  const parts = [`good-first-issues:>${minGoodFirstIssues}`, `stars:>${minStars}`];
+  const parts = [`good-first-issues:>=${minGoodFirstIssues}`, `stars:>=${minStars}`];
   if (language) parts.push(`language:${language}`);
   if (activeSinceISO) parts.push(`pushed:>${activeSinceISO}`);
 

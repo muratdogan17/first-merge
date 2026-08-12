@@ -14,7 +14,7 @@ test("buildRepoSearchUrl composes qualifiers into the q param", () => {
   assert.equal(u.origin + u.pathname, "https://api.github.com/search/repositories");
   assert.equal(
     u.searchParams.get("q"),
-    "good-first-issues:>3 stars:>500 language:rust pushed:>2026-06-01"
+    "good-first-issues:>=3 stars:>=500 language:rust pushed:>2026-06-01"
   );
   assert.equal(u.searchParams.get("sort"), "stars");
   assert.equal(u.searchParams.get("order"), "desc");
@@ -30,7 +30,7 @@ test("buildRepoSearchUrl omits language qualifier when language is empty", () =>
   });
   const q = new URL(url).searchParams.get("q");
   assert.ok(!q.includes("language:"), `q should not include language: got "${q}"`);
-  assert.ok(q.includes("good-first-issues:>1"));
+  assert.ok(q.includes("good-first-issues:>=1"));
 });
 
 test("buildIssueSearchUrl targets one repo, open, unassigned good-first-issues", () => {
