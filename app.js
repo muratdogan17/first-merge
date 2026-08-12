@@ -136,6 +136,11 @@ async function runSearch() {
   const days = Number($("#activeWithin").value);
   const sortKey = $("#sortSelect").value;
 
+  if (!language) {
+    showState("Type a language to search (e.g. rust, go, python).");
+    return;
+  }
+
   showState("Searching…");
   try {
     const url = buildRepoSearchUrl({
