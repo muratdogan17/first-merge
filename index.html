@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>first-merge — find issues your PR will actually land</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <h1>first-merge</h1>
+      <p class="tagline">Find active, prestigious repos with unclaimed good first issues — where your PR actually lands.</p>
+
+      <form id="filters" class="filters">
+        <input id="language" class="input" type="text" placeholder="Language (e.g. rust, go, typescript)" autocomplete="off" />
+        <label class="field">Min stars
+          <select id="minStars">
+            <option value="100">100+</option>
+            <option value="500" selected>500+</option>
+            <option value="2000">2k+</option>
+            <option value="10000">10k+</option>
+          </select>
+        </label>
+        <label class="field">Active within
+          <select id="activeWithin">
+            <option value="30" selected>30 days</option>
+            <option value="90">90 days</option>
+            <option value="365">1 year</option>
+          </select>
+        </label>
+        <label class="field">Sort
+          <select id="sortSelect">
+            <option value="active" selected>Recently active</option>
+            <option value="stars">Most stars</option>
+          </select>
+        </label>
+        <button id="searchBtn" class="btn" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="results" class="results"></main>
+  <div id="state" class="state">Enter a language and hit Search.</div>
+
+  <footer class="foot">
+    Data from the public GitHub Search API. Not affiliated with GitHub.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
