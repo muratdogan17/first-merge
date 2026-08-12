@@ -89,6 +89,12 @@ function renderIssues(container, issues, totalCount) {
     container.append(p);
     return;
   }
+  if (Number.isFinite(totalCount)) {
+    const head = document.createElement("p");
+    head.className = "issues-head";
+    head.textContent = `${totalCount} unclaimed good first issue${totalCount === 1 ? "" : "s"}`;
+    container.append(head);
+  }
   for (const issue of issues) {
     const row = document.createElement("div");
     row.className = "issue";
