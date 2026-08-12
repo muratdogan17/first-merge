@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRepoSearchUrl, buildIssueSearchUrl } from "../github.js";
+import { buildRepoSearchUrl, buildIssueSearchUrl, mapRepo, mapIssue } from "../github.js";
 
 test("buildRepoSearchUrl composes qualifiers into the q param", () => {
   const url = buildRepoSearchUrl({
@@ -44,4 +44,52 @@ test("buildIssueSearchUrl targets one repo, open, unassigned good-first-issues",
   assert.equal(u.searchParams.get("sort"), "created");
   assert.equal(u.searchParams.get("order"), "desc");
   assert.equal(u.searchParams.get("per_page"), "20");
+});
+
+test("mapRepo normalizes a repo search item", () => {
+  const raw = {
+    id: 42,
+    full_name: "rust-lang/rust",
+    name: "rust",
+    owner: { login: "rust-lang" },
+    html_url: "https://github.com/rust-lang/rust",
+    stargazers_count: 91000,
+    language: "Rust",
+    pushed_at: "2026-08-10T12:00:00Z",
+    description: "Empowering everyone",
+    open_issues_count: 9000,
+  };
+  assert.deepEqual(mapRepo(raw), {
+    id: 42,
+    fullName: "rust-lang/rust",
+    owner: "rust-lang",
+    name: "rust",
+    htmlUrl: "https://github.com/rust-lang/rust",
+    stars: 91000,
+    language: "Rust",
+    pushedAt: "2026-08-10T12:00:00Z",
+    description: "Empowering everyone",
+    openIssues: 9000,
+  });
+});
+
+test("mapIssue normalizes an issue search item", () => {
+  const raw = {
+    id: 7,
+    number: 123,
+    title: "Fix typo in docs",
+    html_url: "https://github.com/x/y/issues/123",
+    created_at: "2026-08-01T00:00:00Z",
+    updated_at: "2026-08-05T00:00:00Z",
+    comments: 2,
+  };
+  assert.deepEqual(mapIssue(raw), {
+    id: 7,
+    number: 123,
+    title: "Fix typo in docs",
+    htmlUrl: "https://github.com/x/y/issues/123",
+    createdAt: "2026-08-01T00:00:00Z",
+    updatedAt: "2026-08-05T00:00:00Z",
+    comments: 2,
+  });
 });

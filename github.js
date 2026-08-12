@@ -29,3 +29,30 @@ export function buildIssueSearchUrl(repoFullName, { perPage = 20 } = {}) {
   url.searchParams.set("per_page", String(perPage));
   return url.toString();
 }
+
+export function mapRepo(raw) {
+  return {
+    id: raw.id,
+    fullName: raw.full_name,
+    owner: raw.owner?.login ?? raw.full_name.split("/")[0],
+    name: raw.name,
+    htmlUrl: raw.html_url,
+    stars: raw.stargazers_count ?? 0,
+    language: raw.language ?? null,
+    pushedAt: raw.pushed_at,
+    description: raw.description ?? "",
+    openIssues: raw.open_issues_count ?? 0,
+  };
+}
+
+export function mapIssue(raw) {
+  return {
+    id: raw.id,
+    number: raw.number,
+    title: raw.title,
+    htmlUrl: raw.html_url,
+    createdAt: raw.created_at,
+    updatedAt: raw.updated_at,
+    comments: raw.comments ?? 0,
+  };
+}
